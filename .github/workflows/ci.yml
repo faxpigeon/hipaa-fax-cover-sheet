@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: npm test
+      - name: Verify browser core copy matches js/core.mjs
+        if: matrix.node-version == 22
+        run: diff -u js/core.mjs docs/core.mjs
 
   python:
     runs-on: ubuntu-latest

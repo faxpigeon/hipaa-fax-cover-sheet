@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hipaa-fax-cover-sheet"
-version = "1.0.0"
-description = "Zero-dependency HIPAA fax cover sheet and printable fax diagnostic test sheet PDF generator."
+version = "1.1.0"
+description = "Zero-dependency HIPAA, 42 CFR Part 2 and legal fax cover sheet plus printable fax diagnostic test sheet PDF generator."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [{ name = "Fax Pigeon LLC", email = "support@faxpigeon.com" }]
-keywords = ["hipaa", "fax", "cover-sheet", "pdf", "healthcare", "compliance"]
+keywords = ["hipaa", "42-cfr-part-2", "fax", "cover-sheet", "pdf", "healthcare", "compliance"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",

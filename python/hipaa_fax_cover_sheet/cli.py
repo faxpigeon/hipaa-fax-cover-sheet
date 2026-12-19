@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import sys
 from typing import List, Optional
 
 from .pdf import generate_cover_sheet_pdf, generate_test_sheet_pdf
@@ -22,12 +23,14 @@ def _positive_int(raw: str) -> int:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="hipaa-fax-cover",
-        description="Generate a zero-dependency HIPAA fax cover sheet or fax diagnostic test sheet PDF.",
+        description="Generate a zero-dependency HIPAA, 42 CFR Part 2 or legal fax cover sheet or fax diagnostic test sheet PDF.",
     )
     sub = parser.add_subparsers(dest="mode", required=True)
 
-    p_cover = sub.add_parser("cover", help="Generate a HIPAA fax cover sheet PDF")
-    p_cover.add_argument("--out", default="hipaa-fax-cover.pdf")
+    p_cover = sub.add_parser("cover", help="Generate a HIPAA, 42 CFR Part 2 or legal fax cover sheet PDF")
+    p_cover.add_argument("--out", default="hipaa-fax-cover.pdf", help="Output path, or '-' for stdout")
+    p_cover.add_argument("--preset", choices=["hipaa", "part2", "legal"], default="hipaa")
+    p_cover.add_argument("--paper", choices=["letter", "a4"], default="letter")
     p_cover.add_argument("--to-name", default="")
     p_cover.add_argument("--to-org", default="")
     p_cover.add_argument("--to-fax", default="")
@@ -38,6 +41,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_cover.add_argument("--from-phone", default="")
     p_cover.add_argument("--subject", default="")
     p_cover.add_argument("--notes", default="")
+    p_cover.add_argument("--notice", default=None)
+    p_cover.add_argument("--notice-file", default=None)
     p_cover.add_argument("--pages", type=_positive_int, default=1)
     p_cover.add_argument("--date", default=None)
     p_cover.add_argument("--urgent", action="store_true")
@@ -46,7 +51,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_cover.add_argument("--please-reply", action="store_true")
 
     p_test = sub.add_parser("test-sheet", help="Generate a printable fax diagnostic test sheet PDF")
-    p_test.add_argument("--out", default="fax-test-sheet.pdf")
+    p_test.add_argument("--out", default="fax-test-sheet.pdf", help="Output path, or '-' for stdout")
+    p_test.add_argument("--paper", choices=["letter", "a4"], default="letter")
     p_test.add_argument("--sender", default="")
     p_test.add_argument("--test-number", default="1-877-329-3210")
     p_test.add_argument("--date", default=None)
@@ -57,8 +63,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             sender_label=args.sender,
             test_number=args.test_number,
             date=args.date,
+            paper=args.paper,
         )
     else:
+        notice_text = args.notice
+        if args.notice_file:
+            notice_text = Path(args.notice_file).read_text(encoding="utf-8")
         pdf = generate_cover_sheet_pdf(
             to_name=args.to_name,
             to_organization=args.to_org,
@@ -72,6 +82,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             notes=args.notes,
             pages=args.pages,
             date=args.date,
+            preset=args.preset,
+            paper=args.paper,
+            notice=notice_text,
             flags={
                 "urgent": args.urgent,
                 "for_review": args.for_review,
@@ -79,9 +92,13 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "please_reply": args.please_reply,
             },
         )
-    out = Path(args.out)
-    out.write_bytes(pdf)
-    print(f"Wrote {out} ({len(pdf)} bytes)")
+    if args.out == "-":
+        sys.stdout.buffer.write(pdf)
+        sys.stdout.buffer.flush()
+    else:
+        out = Path(args.out)
+        out.write_bytes(pdf)
+        print(f"Wrote {out} ({len(pdf)} bytes)")
     return 0
 
 

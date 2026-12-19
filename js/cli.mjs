@@ -1,25 +1,30 @@
 #!/usr/bin/env node
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { generateCoverSheetPdf, generateTestSheetPdf } from './index.mjs';
+import { generateCoverSheetPdf, generateTestSheetPdf, NOTICE_PRESETS } from './index.mjs';
 
 const USAGE = `Usage:
-  hipaa-fax-cover cover [--out cover.pdf] [--to-name "..."] [--to-org "..."] [--to-fax "..."]
-                        [--to-phone "..."] [--from-name "..."] [--from-org "..."] [--from-fax "..."]
-                        [--from-phone "..."] [--subject "..."] [--notes "..."] [--pages 3]
-                        [--date YYYY-MM-DD] [--urgent] [--for-review] [--please-comment] [--please-reply]
+  hipaa-fax-cover cover [--out cover.pdf|-] [--preset hipaa|part2|legal] [--paper letter|a4]
+                        [--to-name "..."] [--to-org "..."] [--to-fax "..."] [--to-phone "..."]
+                        [--from-name "..."] [--from-org "..."] [--from-fax "..."] [--from-phone "..."]
+                        [--subject "..."] [--notes "..."] [--notice "..."] [--notice-file path.txt]
+                        [--pages 3] [--date YYYY-MM-DD]
+                        [--urgent] [--for-review] [--please-comment] [--please-reply]
 
-  hipaa-fax-cover test-sheet [--out test-sheet.pdf] [--sender "..."] [--test-number "..."] [--date YYYY-MM-DD]
+  hipaa-fax-cover test-sheet [--out test-sheet.pdf|-] [--paper letter|a4] [--sender "..."]
+                             [--test-number "..."] [--date YYYY-MM-DD]
 `;
 
 const COMMON_OPTIONS = {
   help: { type: 'boolean', short: 'h' },
   out: { type: 'string' },
   date: { type: 'string' },
+  paper: { type: 'string' },
 };
 
 const COVER_OPTIONS = {
   ...COMMON_OPTIONS,
+  preset: { type: 'string' },
   'to-name': { type: 'string' },
   'to-org': { type: 'string' },
   'to-fax': { type: 'string' },
@@ -30,6 +35,8 @@ const COVER_OPTIONS = {
   'from-phone': { type: 'string' },
   subject: { type: 'string' },
   notes: { type: 'string' },
+  notice: { type: 'string' },
+  'notice-file': { type: 'string' },
   pages: { type: 'string' },
   urgent: { type: 'boolean' },
   'for-review': { type: 'boolean' },
@@ -80,20 +87,34 @@ if (values.help) {
   process.exit(0);
 }
 
+const paper = (values.paper || 'letter').toLowerCase();
+if (paper !== 'letter' && paper !== 'a4') {
+  fail(`Invalid --paper value "${values.paper}". Expected "letter" or "a4".`);
+}
+
 let pdf;
 if (mode === 'test-sheet') {
   pdf = generateTestSheetPdf({
     senderLabel: values.sender || '',
     testNumber: values['test-number'] || undefined,
     date: values.date ?? undefined,
+    paper,
   });
 } else {
+  const preset = (values.preset || 'hipaa').toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(NOTICE_PRESETS, preset)) {
+    fail(`Invalid --preset value "${values.preset}". Expected "hipaa", "part2" or "legal".`);
+  }
   let pages = 1;
   if (values.pages !== undefined) {
     if (!/^[1-9]\d*$/.test(values.pages)) {
       fail(`Invalid --pages value "${values.pages}". Must be a positive integer.`);
     }
     pages = Number(values.pages);
+  }
+  let noticeText = values.notice;
+  if (values['notice-file']) {
+    noticeText = readFileSync(values['notice-file'], 'utf8');
   }
   pdf = generateCoverSheetPdf({
     toName: values['to-name'] || '',
@@ -108,6 +129,9 @@ if (mode === 'test-sheet') {
     notes: values.notes || '',
     pages,
     date: values.date ?? undefined,
+    preset,
+    paper,
+    notice: noticeText || undefined,
     flags: {
       urgent: Boolean(values.urgent),
       forReview: Boolean(values['for-review']),
@@ -118,5 +142,9 @@ if (mode === 'test-sheet') {
 }
 
 const outPath = values.out || (mode === 'test-sheet' ? 'fax-test-sheet.pdf' : 'hipaa-fax-cover.pdf');
-writeFileSync(outPath, pdf);
-console.log(`Wrote ${outPath} (${pdf.length} bytes)`);
+if (outPath === '-') {
+  process.stdout.write(pdf);
+} else {
+  writeFileSync(outPath, pdf);
+  console.log(`Wrote ${outPath} (${pdf.length} bytes)`);
+}

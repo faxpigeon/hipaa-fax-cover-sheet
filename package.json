@@ -1,7 +1,7 @@
 {
   "name": "@faxpigeon/hipaa-fax-cover-sheet",
-  "version": "1.0.0",
-  "description": "Zero-dependency HIPAA fax cover sheet and printable fax diagnostic test sheet PDF generator for Node.js and CLI.",
+  "version": "1.1.0",
+  "description": "Zero-dependency HIPAA, 42 CFR Part 2 and legal fax cover sheet plus printable fax diagnostic test sheet PDF generator for Node.js, browsers, edge runtimes and CLI.",
   "license": "MIT",
   "type": "module",
   "main": "./js/index.cjs",
@@ -12,6 +12,10 @@
   },
   "exports": {
     ".": {
+      "browser": {
+        "types": "./js/core.d.ts",
+        "default": "./js/core.mjs"
+      },
       "import": {
         "types": "./js/index.d.ts",
         "default": "./js/index.mjs"
@@ -20,15 +24,21 @@
         "types": "./js/index.d.cts",
         "default": "./js/index.cjs"
       }
+    },
+    "./browser": {
+      "types": "./js/core.d.ts",
+      "default": "./js/core.mjs"
     }
   },
   "files": [
+    "js/core.mjs",
+    "js/core.d.ts",
     "js/index.mjs",
     "js/index.cjs",
     "js/index.d.ts",
     "js/index.d.cts",
     "js/cli.mjs",
-    "examples/",
+    "examples/*.pdf",
     "README.md",
     "LICENSE",
     "CITATION.cff"
@@ -38,12 +48,15 @@
   },
   "keywords": [
     "hipaa",
+    "42-cfr-part-2",
     "fax",
     "cover-sheet",
     "pdf",
     "healthcare",
+    "behavioral-health",
     "compliance",
-    "baa"
+    "baa",
+    "zero-dependency"
   ],
   "author": "Fax Pigeon LLC <support@faxpigeon.com> (https://faxpigeon.com)",
   "homepage": "https://github.com/faxpigeon/hipaa-fax-cover-sheet#readme",

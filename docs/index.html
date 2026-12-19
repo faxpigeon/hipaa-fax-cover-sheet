@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free HIPAA &amp; 42 CFR Part 2 Fax Cover Sheet PDF Generator (100% Client-Side)</title>
+  <meta name="description" content="Generate printable US Letter or A4 HIPAA, 42 CFR Part 2 substance use disorder and legal fax cover sheets plus diagnostic fax test sheets 100% in your browser. Zero data leaves your device." />
+  <link rel="canonical" href="https://faxpigeon.github.io/hipaa-fax-cover-sheet/" />
+  <style>
+    :root { --bg: #ffffff; --fg: #111827; --muted: #4b5563; --border: #e5e7eb; --card: #f9fafb; --accent: #111827; --green: #065f46; --green-bg: #ecfdf5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); line-height: 1.5; }
+    main { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    h1 { font-size: 1.85rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    p.lead { color: var(--muted); margin: 0 0 18px; max-width: 76ch; }
+    .trust { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card { border: 1px solid var(--border); background: var(--card); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    h2 { font-size: 1.05rem; margin: 0 0 12px; }
+    label { display: flex; flex-direction: column; font-size: 0.82rem; font-weight: 600; color: var(--muted); gap: 5px; }
+    input[type="text"], input[type="number"], input[type="date"], select, textarea { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.92rem; background: #fff; color: var(--fg); font-family: inherit; }
+    textarea { min-height: 82px; resize: vertical; }
+    .flags { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+    .flags label { flex-direction: row; align-items: center; font-weight: 500; color: var(--fg); cursor: pointer; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    button { cursor: pointer; font-size: 0.94rem; font-weight: 600; padding: 10px 16px; border-radius: 7px; border: 1px solid var(--accent); }
+    button.primary { background: var(--accent); color: #fff; }
+    button.secondary { background: #fff; color: var(--accent); border-color: #d1d5db; }
+    button:hover { opacity: 0.9; }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    footer a { color: var(--fg); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>HIPAA &amp; 42 CFR Part 2 Fax Cover Sheet Generator</h1>
+    <p class="lead">
+      Zero-dependency open-source PDF generator for healthcare practices, behavioral health clinics, legal offices and EHR developers. Generates crisp, ad-free US Letter or A4 PDF 1.4 documents.
+    </p>
+    <div class="trust">
+      100% client-side: PDF bytes are constructed locally in browser memory using pure JavaScript. No form input, names or clinical references ever leave your device.
+    </div>
+
+    <div class="card">
+      <h2>Template &amp; Paper</h2>
+      <div class="grid">
+        <label>Confidentiality Preset
+          <select id="preset">
+            <option value="hipaa" selected>HIPAA Privacy Rule (45 CFR Parts 160 &amp; 164)</option>
+            <option value="part2">42 CFR Part 2 (Substance Use Disorder)</option>
+            <option value="legal">Attorney-Client Privileged (Legal)</option>
+          </select>
+        </label>
+        <label>Paper Size
+          <select id="paper">
+            <option value="letter" selected>US Letter (8.5 x 11 in)</option>
+            <option value="a4">A4 (210 x 297 mm)</option>
+          </select>
+        </label>
+        <label>Date
+          <input id="date" type="date" />
+        </label>
+        <label>Total Pages (including cover)
+          <input id="pages" type="number" min="1" max="999" value="3" />
+        </label>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Recipient (To)</h2>
+        <div class="grid">
+          <label>Name <input id="toName" type="text" placeholder="Medical Records Department" /></label>
+          <label>Organization <input id="toOrganization" type="text" placeholder="Lakeshore Clinic" /></label>
+          <label>Fax Number <input id="toFax" type="text" placeholder="(312) 555-0142" /></label>
+          <label>Phone <input id="toPhone" type="text" placeholder="(312) 555-0140" /></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sender (From)</h2>
+        <div class="grid">
+          <label>Name <input id="fromName" type="text" placeholder="Dr. Jordan Patel" /></label>
+          <label>Organization <input id="fromOrganization" type="text" placeholder="Northside Counseling PLLC" /></label>
+          <label>Fax Number <input id="fromFax" type="text" placeholder="(312) 555-0199" /></label>
+          <label>Phone <input id="fromPhone" type="text" placeholder="(312) 555-0198" /></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Reference &amp; Notes</h2>
+      <div class="grid">
+        <label>Subject / Reference (avoid sensitive clinical details on cover)
+          <input id="subject" type="text" placeholder="Coordination of Care" />
+        </label>
+      </div>
+      <div class="flags">
+        <label><input id="urgent" type="checkbox" /> Urgent</label>
+        <label><input id="forReview" type="checkbox" checked /> For Review</label>
+        <label><input id="pleaseComment" type="checkbox" /> Please Comment</label>
+        <label><input id="pleaseReply" type="checkbox" /> Please Reply</label>
+      </div>
+      <div style="margin-top: 12px;">
+        <label>Notes / Comments
+          <textarea id="notes" placeholder="Enclosed please find the signed release and requested records. Please call our office if any page is missing or unclear."></textarea>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary" id="downloadCover">Download Cover Sheet PDF</button>
+        <button class="secondary" id="previewCover">Open Cover Sheet in New Tab</button>
+        <button class="secondary" id="downloadTest">Download 1-Page Fax Diagnostic Test Sheet</button>
+      </div>
+    </div>
+
+    <footer>
+      Open source (MIT): <a href="https://github.com/faxpigeon/hipaa-fax-cover-sheet">github.com/faxpigeon/hipaa-fax-cover-sheet</a>.
+      Test your fax machine end-to-end (no PHI) with the free toll-free loopback line
+      <a href="https://faxpigeon.com/fax-test">1-877-329-3210</a>.
+      Related tools: <a href="https://github.com/faxpigeon/t30-fax-codes">t30-fax-codes</a> and
+      <a href="https://github.com/faxpigeon/hipaa-fax-pricing-dataset">hipaa-fax-pricing-dataset</a>.
+    </footer>
+  </main>
+
+  <script type="module">
+    import { generateCoverSheetBytes, generateTestSheetBytes } from './core.mjs';
+
+    document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+
+    function readOptions() {
+      return {
+        preset: document.getElementById('preset').value,
+        paper: document.getElementById('paper').value,
+        date: document.getElementById('date').value,
+        pages: parseInt(document.getElementById('pages').value, 10) || 1,
+        toName: document.getElementById('toName').value,
+        toOrganization: document.getElementById('toOrganization').value,
+        toFax: document.getElementById('toFax').value,
+        toPhone: document.getElementById('toPhone').value,
+        fromName: document.getElementById('fromName').value,
+        fromOrganization: document.getElementById('fromOrganization').value,
+        fromFax: document.getElementById('fromFax').value,
+        fromPhone: document.getElementById('fromPhone').value,
+        subject: document.getElementById('subject').value,
+        notes: document.getElementById('notes').value,
+        flags: {
+          urgent: document.getElementById('urgent').checked,
+          forReview: document.getElementById('forReview').checked,
+          pleaseComment: document.getElementById('pleaseComment').checked,
+          pleaseReply: document.getElementById('pleaseReply').checked,
+        },
+      };
+    }
+
+    function savePdf(bytes, filename, openTab = false) {
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      if (openTab) {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    document.getElementById('downloadCover').addEventListener('click', () => {
+      const opts = readOptions();
+      savePdf(generateCoverSheetBytes(opts), `${opts.preset}-fax-cover-sheet.pdf`, false);
+    });
+
+    document.getElementById('previewCover').addEventListener('click', () => {
+      const opts = readOptions();
+      savePdf(generateCoverSheetBytes(opts), `${opts.preset}-fax-cover-sheet.pdf`, true);
+    });
+
+    document.getElementById('downloadTest').addEventListener('click', () => {
+      const opts = readOptions();
+      savePdf(
+        generateTestSheetBytes({
+          senderLabel: opts.fromOrganization || opts.fromName,
+          date: opts.date,
+          paper: opts.paper,
+        }),
+        'fax-diagnostic-test-sheet.pdf',
+        false,
+      );
+    });
+  </script>
+</body>
+</html>
