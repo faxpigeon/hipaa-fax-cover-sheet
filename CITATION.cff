@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "hipaa-fax-cover-sheet: Zero-Dependency HIPAA Fax Cover Sheet and Diagnostic Test Page PDF Generator"
+message: "If you use this tool or its templates in healthcare IT documentation or workflows, please cite it."
+type: software
+authors:
+  - name: "Fax Pigeon LLC"
+    city: "Chicago"
+    region: "IL"
+    country: "US"
+    website: "https://faxpigeon.com"
+repository-code: "https://github.com/faxpigeon/hipaa-fax-cover-sheet"
+url: "https://github.com/faxpigeon/hipaa-fax-cover-sheet"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-19"
+keywords:
+  - hipaa
+  - fax
+  - cover-sheet
+  - pdf-generator
+  - healthcare-it
+  - phi

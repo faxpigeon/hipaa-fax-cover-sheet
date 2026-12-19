@@ -1,0 +1,60 @@
+{
+  "name": "@faxpigeon/hipaa-fax-cover-sheet",
+  "version": "1.0.0",
+  "description": "Zero-dependency HIPAA fax cover sheet and printable fax diagnostic test sheet PDF generator for Node.js and CLI.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./js/index.cjs",
+  "module": "./js/index.mjs",
+  "types": "./js/index.d.ts",
+  "bin": {
+    "hipaa-fax-cover": "./js/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./js/index.d.ts",
+        "default": "./js/index.mjs"
+      },
+      "require": {
+        "types": "./js/index.d.cts",
+        "default": "./js/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "js/index.mjs",
+    "js/index.cjs",
+    "js/index.d.ts",
+    "js/index.d.cts",
+    "js/cli.mjs",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "CITATION.cff"
+  ],
+  "scripts": {
+    "test": "node --test js/test.mjs"
+  },
+  "keywords": [
+    "hipaa",
+    "fax",
+    "cover-sheet",
+    "pdf",
+    "healthcare",
+    "compliance",
+    "baa"
+  ],
+  "author": "Fax Pigeon LLC <support@faxpigeon.com> (https://faxpigeon.com)",
+  "homepage": "https://github.com/faxpigeon/hipaa-fax-cover-sheet#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faxpigeon/hipaa-fax-cover-sheet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/faxpigeon/hipaa-fax-cover-sheet/issues"
+  },
+  "engines": {
+    "node": ">=18.3.0"
+  }
+}

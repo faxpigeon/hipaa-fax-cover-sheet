@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hipaa-fax-cover-sheet"
+version = "1.0.0"
+description = "Zero-dependency HIPAA fax cover sheet and printable fax diagnostic test sheet PDF generator."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Fax Pigeon LLC", email = "support@faxpigeon.com" }]
+keywords = ["hipaa", "fax", "cover-sheet", "pdf", "healthcare", "compliance"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Healthcare Industry",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+hipaa-fax-cover = "hipaa_fax_cover_sheet.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/faxpigeon/hipaa-fax-cover-sheet"
+Repository = "https://github.com/faxpigeon/hipaa-fax-cover-sheet"
+Issues = "https://github.com/faxpigeon/hipaa-fax-cover-sheet/issues"
+"Free Fax Test Line" = "https://faxpigeon.com/fax-test"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["hipaa_fax_cover_sheet*"]
+exclude = ["tests*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+hipaa_fax_cover_sheet = ["py.typed"]
